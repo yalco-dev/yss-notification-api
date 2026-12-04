@@ -1,0 +1,30 @@
+# Infrastructure for notification-api in local development.
+# Kafka is shared with auth-service: start it from auth-service's compose file or natively.
+#
+#   docker compose up -d
+#
+# Mailpit catches every email; open http://localhost:8025 to read them.
+services:
+  notification-db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: notification_db
+      POSTGRES_USER: notification_service
+      POSTGRES_PASSWORD: notification_service
+    ports:
+      - "5433:5432"          # 5432 is taken by auth-service's database
+    volumes:
+      - notification-db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U notification_service -d notification_db"]
+      interval: 5s
+      retries: 10
+
+  mailpit:
+    image: axllent/mailpit:latest
+    ports:
+      - "1025:1025"          # SMTP
+      - "8025:8025"          # web inbox
+
+volumes:
+  notification-db-data:

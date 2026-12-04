@@ -1,0 +1,15 @@
+[(#{email.verification.greeting(${username})})]
+
+[(#{email.verification.intro})]
+
+    [(${code})]
+
+[(#{email.verification.expiry(${minutesLeft})})]
+[(#{email.verification.never-share})]
+
+[(#{email.verification.ignore})]
+
+[(#{email.signature})]
+
+--
+[(#{email.automated})]

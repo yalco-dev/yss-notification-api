@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:lang="${#locale.language}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title th:text="#{email.verification.subject}">Your verification code</title>
+</head>
+<!-- Email clients ignore <style> blocks and external CSS, so all styling is inline.
+     Every value goes through th:text, which HTML-escapes it. There are deliberately no links:
+     a code email that asks for nothing but typing the code is much harder to imitate in phishing. -->
+<body style="margin:0;padding:0;background-color:#f2f4f7;">
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color:#f2f4f7;">
+    <tr>
+        <td align="center" style="padding:32px 16px;">
+            <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0"
+                   style="max-width:480px;background-color:#ffffff;border:1px solid #d8dee5;border-radius:6px;">
+                <tr>
+                    <td style="padding:28px 32px 8px;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:22px;color:#17212b;">
+                        <p style="margin:0 0 20px;font-size:17px;font-weight:bold;color:#2148c0;">service-store</p>
+                        <p style="margin:0 0 12px;" th:text="#{email.verification.greeting(${username})}">Hi ivan.petrov,</p>
+                        <p style="margin:0 0 20px;" th:text="#{email.verification.intro}">Use this code to finish creating your account:</p>
+                    </td>
+                </tr>
+                <tr>
+                    <td align="center" style="padding:0 32px;">
+                        <p style="margin:0;padding:16px 0;background-color:#f2f4f7;border-radius:4px;font-family:'Courier New',Courier,monospace;font-size:32px;font-weight:bold;letter-spacing:8px;color:#17212b;"
+                           th:text="${code}">048391</p>
+                    </td>
+                </tr>
+                <tr>
+                    <td style="padding:20px 32px 28px;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:22px;color:#17212b;">
+                        <p style="margin:0 0 12px;" th:text="#{email.verification.expiry(${minutesLeft})}">The code expires in 15 minutes.</p>
+                        <p style="margin:0 0 12px;" th:text="#{email.verification.never-share}">Never share this code.</p>
+                        <p style="margin:0 0 20px;color:#5b6875;" th:text="#{email.verification.ignore}">If you didn't try to sign up, ignore this email.</p>
+                        <p style="margin:0;" th:text="#{email.signature}">The service-store team</p>
+                    </td>
+                </tr>
+            </table>
+            <p style="margin:16px 0 0;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:18px;color:#5b6875;"
+               th:text="#{email.automated}">This is an automated message.</p>
+        </td>
+    </tr>
+</table>
+</body>
+</html>
